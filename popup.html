@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Auto KMSI</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            width: 260px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #e3f2ff 0, #f6f7fb 45%, #ffffff 100%);
+            color: #111827;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 14px 14px 12px;
+            box-shadow:
+                0 10px 25px rgba(15, 23, 42, 0.08),
+                0 0 0 1px rgba(148, 163, 184, 0.2);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .title-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .title {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* Toggle switch */
+
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #e5e7eb;
+            border-radius: 999px;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+            box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.7);
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            top: 3px;
+            background-color: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+            transition: transform 0.18s ease;
+        }
+
+        .switch input:checked+.slider {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.8);
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .switch-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Status pill */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+        }
+
+        .status-on {
+            background-color: rgba(22, 163, 74, 0.08);
+            color: #15803d;
+        }
+
+        .status-on .status-dot {
+            background-color: #22c55e;
+        }
+
+        .status-off {
+            background-color: rgba(148, 163, 184, 0.12);
+            color: #6b7280;
+        }
+
+        .status-off .status-dot {
+            background-color: #9ca3af;
+        }
+
+        /* Body text */
+
+        .description {
+            font-size: 12px;
+            color: #4b5563;
+            line-height: 1.45;
+            margin-bottom: 6px;
+        }
+
+        .hint {
+            font-size: 10.5px;
+            color: #9ca3af;
+            line-height: 1.4;
+        }
+
+        .hint strong {
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .hint code {
+            font-size: 10px;
+            background: #f3f4f6;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="title-block">
+                <div class="title">Auto KMSI Clicker</div>
+                <div class="subtitle">Microsoft “Stay signed in?” helper</div>
+            </div>
+
+            <div class="toggle-wrapper">
+                <label class="switch" title="Enable or disable automatic clicking">
+                    <input type="checkbox" id="toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div id="status" class="status status-off">
+            <span class="status-dot"></span>
+            <span id="statusText">Auto-click is disabled</span>
+        </div>
+
+        <p class="description">
+            When enabled, this extension will automatically click
+            <strong>“Yes”</strong> on the Microsoft
+            <strong>“Stay signed in?”</strong> screen so you don’t have to.
+        </p>
+
+        <p class="hint">
+            • Only runs on <code>login.microsoftonline.com</code><br>
+            • Does <strong>not</strong> change your password or other security settings<br>
+            • You can turn this off anytime from this popup
+        </p>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

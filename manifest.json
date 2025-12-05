@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "Auto Microsoft KMSI Clicker",
+    "version": "1.1.0",
+    "description": "Automatically clicks the 'Yes' button on the Microsoft 'Stay signed in?' screen.",
+    "icons": {
+        "128": "icons/icon128.png"
+    },
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "https://login.microsoftonline.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://login.microsoftonline.com/*",
+                "https://login.microsoftonline.com/login.srf*",
+                "https://login.microsoftonline.com/common/SAS/ProcessAuth*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
