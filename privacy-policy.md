@@ -1,6 +1,6 @@
-# Privacy Policy — Auto Stay Signed In (Microsoft)
+# Privacy Policy — Microsoft Auto Stay Signed In
 
-Auto Stay Signed In (Microsoft) respects your privacy.  
+Microsoft Auto Stay Signed In respects your privacy.  
 This extension does **not** collect, store, or transmit any personal information.
 
 ---
